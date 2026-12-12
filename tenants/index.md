@@ -17,6 +17,15 @@
 - `updated_at`——最后修改时间
 - `updated_by`——最后修改者，可空
 
+## 事件
+
+- `TenantCreated`——租户创建，同一笔写入默认所有者
+- `TenantLabelChanged`——显示名变更，带旧值与新值
+- `TenantDeactivated`——封存，`is_active` 置 `false`
+- `TenantReactivated`——解封，`is_active` 置 `true`
+
+`name` 没有重命名事件：创建后不可改，改名等于换一条租户。
+
 ## `name`
 
 `name` 是对外的租户标识，与仓库路径里的主体名一致，只允许小写字母、数字与连字符。对外引用一律用它，不用 `id`；`id` 只用于系统内部关联。
