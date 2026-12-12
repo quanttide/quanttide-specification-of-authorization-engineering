@@ -12,3 +12,17 @@
 - `definitions` 概念拆分「关系与权力」：TenantUser 为租户的用户（可外部可内部，对租户资源默认无权限），新增 TenantMember（成员，治理权唯一候选集合）
 - `definitions` 角色定级：角色改 owner / member / user 三级，新增「角色」节
 - `definitions` 命名规则改「不加领域前缀」：AuthUser / AuthOrg / AuthOrgUser / AuthOrgMember → User / Tenant / TenantUser / TenantMember
+
+## [0.1.0-beta.1] - 2026-12-12
+
+### Added
+- 新增用户领域模型文档，涵盖 email_verified、is_active、updated_at 等字段
+- 新增租户用户模型文档
+- 新增租户领域模型文档，说明模型定义与属性
+- 补充租户规范的事件列表，包含授予/撤销所有者、改名等事件
+
+### Changed
+- 精简租户领域模型文档，仅保留定义与属性，移除已有实例章节
+- 明确租户 name 可修改、id 不可修改，并在事件中补充改名事件
+- 租户与所有者关系调整为一对多，并同步补充授予/撤销所有者事件
+- 记录租户领域模型的整体变更
