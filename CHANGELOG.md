@@ -6,3 +6,7 @@
 - `definitions` 概念拆分「关系与权力」：TenantUser 为租户的用户（可外部可内部，对租户资源默认无权限），新增 TenantMember（成员，治理权唯一候选集合）
 - `definitions` 角色定级：角色改 owner / member / user 三级，新增「角色」节
 - `definitions` 命名规则改「不加领域前缀」：AuthUser / AuthOrg / AuthOrgUser / AuthOrgMember → User / Tenant / TenantUser / TenantMember
+
+## [0.1.0-alpha.1] - 2026-12-12
+
+
