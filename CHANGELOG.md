@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 新增 `tenants/index.md`：租户领域模型——定义（资源所有权单位与隔离边界）、判据（三条口径）、关系（User / TenantUser / TenantMember，成员归属逐条记录无继承）、字段（含不加的字段与理由）、`name` 与 `is_active` 的约束
+
 ## [0.1.0-alpha.1] - 2026-12-12
 
 - 新增 `definitions/index.md`：命名规则（本领域概念名不加领域前缀）与 User、Tenant、TenantUser 定义
