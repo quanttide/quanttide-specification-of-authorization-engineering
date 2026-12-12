@@ -8,8 +8,8 @@
 
 ## 属性
 
-- `id`——UUID 主键，生成后不变
-- `name`——slug，唯一，创建后不可改
+- `id`——UUID 主键，不可改
+- `name`——slug，唯一，可改
 - `label`——显示名，可改
 - `is_active`——布尔，在用或封存
 - `created_at`——创建时间
@@ -20,17 +20,16 @@
 ## 事件
 
 - `TenantCreated`——租户创建，同一笔写入默认所有者
+- `TenantRenamed`——对外标识变更，带旧值与新值
 - `TenantLabelChanged`——显示名变更，带旧值与新值
 - `TenantDeactivated`——封存，`is_active` 置 `false`
 - `TenantReactivated`——解封，`is_active` 置 `true`
-
-`name` 没有重命名事件：创建后不可改，改名等于换一条租户。
 
 ## `name`
 
 `name` 是对外的租户标识，与仓库路径里的主体名一致，只允许小写字母、数字与连字符。对外引用一律用它，不用 `id`；`id` 只用于系统内部关联。
 
-改 `name` 等于改租户的外部标识，属破坏性变更；`label` 可以随时改。
+`name` 可以改，`id` 不能改。改名改变的是对外标识：用旧 slug 引用它的地方都要跟着换，影响面在外部；内部关联走 `id`，改名不动外键与成员记录。`label` 可以随时改，不影响任何引用。
 
 ## `is_active`
 
