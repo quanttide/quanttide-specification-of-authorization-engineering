@@ -22,8 +22,18 @@
 - `TenantCreated`——租户创建，同一笔写入默认所有者
 - `TenantRenamed`——对外标识变更，带旧值与新值
 - `TenantLabelChanged`——显示名变更，带旧值与新值
+- `TenantOwnerGranted`——授予所有者
+- `TenantOwnerRevoked`——撤销所有者
 - `TenantDeactivated`——封存，`is_active` 置 `false`
 - `TenantReactivated`——解封，`is_active` 置 `true`
+
+## 所有者
+
+`owner` 是 `TenantUser` 的角色取值，不是独立实体。一个租户可以有一个或多个 owner，相互之间不分主次，不存在「第一 owner」。
+
+- 每个租户至少保留一个 owner：撤销最后一个要拒绝，否则无人能停用、改名、授予权限。
+- 授予与撤销只能由现有 owner 发起，平台层不直接加 owner。唯一例外是创建租户时写入默认所有者。
+- 授予与撤销各自独立，不成对。
 
 ## `name`
 
